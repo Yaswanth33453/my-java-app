@@ -1,0 +1,26 @@
+name: Java CI Automation
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: 'maven'
+
+    - name: Run Tests with Maven
+      run: mvn clean test
+
+    - name: Package Application
+      run: mvn package -DskipTests
